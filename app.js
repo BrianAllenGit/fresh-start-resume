@@ -12,6 +12,8 @@
       howT: 'How it works', howD: 'Go through 7 short steps, pick a style, then print the page or choose "Save as PDF". Nothing is saved, so finish in one visit.',
       previewH: 'Your resume', tplLabel: 'Style', rlangLabel: 'Resume language', simple: 'Simple', modern: 'Modern',
       print: 'Print / Save as PDF', printHint: 'In the print window, choose "Save as PDF" as the printer to keep a copy.',
+      moreH: 'More help', moreP: 'Free tools in Spanish and English for people in Phoenix and Arizona.', mHub: 'Help in Phoenix: all the tools',
+
       foot: 'This site has no analytics and saves nothing. It is hosted on GitHub Pages, which may keep standard visit logs that we cannot see or control. We add nothing.',
       stepOf: 'Step {n} of {t}', back: 'Back', next: 'Next', done: 'Done',
       steps: ['Contact', 'Summary', 'Work history', 'Skills', 'Education and training', 'References', 'Finish'],
@@ -54,6 +56,8 @@
       howT: 'Cómo funciona', howD: 'Sigue 7 pasos cortos, elige un estilo y luego imprime la página o elige "Guardar como PDF". No se guarda nada, así que termina en una sola visita.',
       previewH: 'Tu currículum', tplLabel: 'Estilo', rlangLabel: 'Idioma del currículum', simple: 'Simple', modern: 'Moderno',
       print: 'Imprimir / Guardar como PDF', printHint: 'En la ventana de impresión, elige "Guardar como PDF" como impresora para conservar una copia.',
+      moreH: 'Más ayuda', moreP: 'Herramientas gratuitas en español e inglés para Phoenix y Arizona.', mHub: 'Ayuda en Phoenix: todas las herramientas',
+
       foot: 'Este sitio no tiene analíticas y no guarda nada. Está alojado en GitHub Pages, que puede guardar registros estándar de visitas que nosotros no podemos ver ni controlar. Nosotros no agregamos nada.',
       stepOf: 'Paso {n} de {t}', back: 'Atrás', next: 'Siguiente', done: 'Listo',
       steps: ['Contacto', 'Resumen', 'Historial de trabajo', 'Habilidades', 'Estudios y capacitación', 'Referencias', 'Terminar'],
@@ -307,6 +311,7 @@
     setMeta('meta[property="og:locale"]', S.ui === 'es' ? 'es_US' : 'en_US'); setMeta('meta[property="og:locale:alternate"]', S.ui === 'es' ? 'en_US' : 'es_US');
     $('resume').setAttribute('aria-label', L.resumeAria);
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { if (L[el.getAttribute('data-i18n')] != null) el.textContent = L[el.getAttribute('data-i18n')]; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-href-en]'), function (a) { a.setAttribute('href', a.getAttribute('data-href-' + S.ui)); });
     var o = $('tpl').options; o[0].textContent = L.simple; o[1].textContent = L.modern;
     $('lang-en').setAttribute('aria-pressed', S.ui === 'en'); $('lang-es').setAttribute('aria-pressed', S.ui === 'es');
     if (!S.rlangTouched) S.rlang = S.ui;
@@ -328,5 +333,8 @@
   window.addEventListener('beforeprint', function () { document.title = S.name ? S.name + ' - ' + T[S.rlang].docName : t().title; });
   window.addEventListener('afterprint', function () { document.title = pageTitle(); });
 
+  // ?lang=es or ?lang=en (from the hub links) only picks the starting language; nothing is stored
+  var qs = /[?&]lang=(es|en)(?:&|$)/i.exec(window.location.search);
+  if (qs) S.ui = qs[1].toLowerCase();
   applyUI();
 })();
