@@ -13,7 +13,7 @@
 - The site is hosted on GitHub Pages, which may keep standard visit logs that this project cannot see or control.
 
 ## Links
-- [Fresh Start Resume](https://brianallengit.github.io/fresh-start-resume/): the tool.
+- [Fresh Start Resume](https://camino.earth/fresh-start-resume/): the tool.
 - [Source code and license (MIT)](https://github.com/BrianAllenGit/fresh-start-resume): open source.
 
 ## Limits

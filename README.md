@@ -1,6 +1,6 @@
 # Fresh Start Resume
 
-Live: https://brianallengit.github.io/fresh-start-resume/
+Live: https://camino.earth/fresh-start-resume/
 
 Files for search and sharing: `robots.txt`, `sitemap.xml`, `llms.txt`, `manifest.webmanifest`, icons. `hreflang` es, en and x-default all point to the one URL because the language switch happens on the same page.
 
