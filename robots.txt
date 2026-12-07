@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brianallengit.github.io/fresh-start-resume/sitemap.xml
+Sitemap: https://camino.earth/fresh-start-resume/sitemap.xml
